@@ -938,7 +938,7 @@ INDEX_JS = """
   // still opens YouTube, in a new tab.
   const dialog = document.querySelector(".player");
   const note = dialog.querySelector(".player-note");
-  let player = null, youtube = null, playing = "";
+  let player = null, youtube = null, playing = "", wanted = false;
   const loadYouTube = () => youtube ??= new Promise(resolve => {
     window.onYouTubeIframeAPIReady = resolve;
     document.head.append(Object.assign(document.createElement("script"), { src: "https://www.youtube.com/iframe_api" }));
@@ -968,6 +968,10 @@ INDEX_JS = """
             dialog.querySelector(".player-close").focus();
           }
           if (event.data === YT.PlayerState.ENDED) dialog.close();
+          // Whether it should be playing: a pause made while the page is out of sight is the phone's, not the
+          // reader's, so it doesn't count.
+          if (event.data === YT.PlayerState.PLAYING) wanted = true;
+          else if (event.data === YT.PlayerState.PAUSED && !document.hidden) wanted = false;
         },
         onError: () => { note.hidden = false; }, // Its channel doesn't allow it to play elsewhere, most often.
       },
@@ -1000,6 +1004,7 @@ INDEX_JS = """
   dialog.addEventListener("close", () => {
     if (player) player.destroy();
     player = null;
+    wanted = false;
     dialog.querySelector(".player-frame").replaceChildren();
     dialog.classList.remove("corner");
     dialog.style.inset = placed = "";  // Back to the corner it starts in, for the next video.
@@ -1055,6 +1060,10 @@ INDEX_JS = """
       copy.classList.remove("copied");
       copy.setAttribute("aria-label", "Copy link");
     }, 1600);
+  });
+  // A phone pauses the video when the page goes out of sight, to another tab or app; coming back, it carries on.
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && wanted && player && player.playVideo) player.playVideo();
   });
   dialog.querySelector(".player-close").addEventListener("click", () => dialog.close());
   // Esc, which the dialog closes on by itself in most browsers. Once the video has been clicked, keys go to
@@ -1269,8 +1278,8 @@ INDEX_JS = """
   let hiddenAt = 0;
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) hiddenAt = Date.now();
-    // Not while a podcast plays: it would stop it, coming back to the page after a while with the phone locked.
-    else if (hiddenAt && Date.now() - hiddenAt > 5 * 60 * 1000 && listen.paused) location.reload();
+    // Not while a podcast plays or a video is open: it would stop them, coming back to the page after a while.
+    else if (hiddenAt && Date.now() - hiddenAt > 5 * 60 * 1000 && listen.paused && !dialog.open) location.reload();
   });
 
   // While the page is on screen, check every two minutes whether a newer build has posts this page
