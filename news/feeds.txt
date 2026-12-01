@@ -11,13 +11,13 @@
 
 # News
 # Its homepage turns away automated requests (403 since Sept 2026), so name the feed itself.
-https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml   NYTimes
+https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml   NYTimes   limit=6
 # Free to read, unlike the BBC's, which is paywalled outside the UK.
 https://www.theguardian.com/us-news/rss   The Guardian   limit=8
 https://www.propublica.org/     ProPublica
 https://restofworld.org/        Rest of World   days=7
-https://www.404media.co/        404 Media
-https://hnrss.org/frontpage?points=150   Hacker News
+# Only the front page's biggest stories (300 points or more), rather than the latest of many.
+https://hnrss.org/frontpage?points=300   Hacker News
 https://feeds.arstechnica.com/arstechnica/index   Ars Technica   limit=6
 https://rss.wbur.org/news/rss   WBUR News   limit=6
 
@@ -88,7 +88,6 @@ https://www.honest-broker.com/   The Honest Broker   days=14
 
 # Podcasts (episodes open in Apple Podcasts). days= roughly matches how often each show posts.
 https://feeds.npr.org/510318/podcast.xml   Up First
-https://feeds.megaphone.fm/GLT1412515089   The Joe Rogan Experience
 https://feeds.simplecast.com/82FI35Px   The Ezra Klein Show   days=7   apple=1548604447
 https://feeds.megaphone.fm/theezrakleinshow   The Gray Area   days=7
 https://feeds.megaphone.fm/ARML2708405200   Past Present Future   days=7
@@ -99,7 +98,7 @@ https://feeds.megaphone.fm/the-big-picture   The Big Picture   days=7
 https://feeds.npr.org/510289/podcast.xml   Planet Money   days=7
 https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/8a94442e-5a74-4fa2-8b8d-ae27003a8d6b/982f5071-765c-403d-969d-ae27003a8d83/podcast.rss   Odd Lots   days=7
 https://feeds.simplecast.com/kphrlDnb   The Opinions   days=7
-https://feeds.simplecast.com/Sl5CSM3S   The Daily   days=14
+https://feeds.simplecast.com/Sl5CSM3S   The Daily   days=3
 https://feeds.simplecast.com/6HKOhNgS   Hard Fork   days=14
 https://rss.libsyn.com/shows/49347/destinations/170891.xml   Talking Headways   days=14
 https://feed.podbean.com/upzoned.strongtowns.org/feed.xml   Upzoned   days=14
@@ -128,7 +127,7 @@ https://www.youtube.com/feeds/videos.xml?channel_id=UCQAnY_suiNH0MvdTHk5GiBA   K
 https://www.youtube.com/feeds/videos.xml?channel_id=UCPKT_csvP72boVX0XrMtagQ   Cercle   days=30
 https://www.youtube.com/feeds/videos.xml?channel_id=UCXkNod_JcH7PleOjwK_8rYQ   Polyphonic   days=45
 https://www.youtube.com/feeds/videos.xml?channel_id=UCfgtNfWCtsLKutY-BHzIb9Q   City Nerd   days=30
-https://www.youtube.com/feeds/videos.xml?channel_id=UC0intLFzLaudFG-xAvUEO-A   Not Just Bikes   days=60
+https://www.youtube.com/feeds/videos.xml?channel_id=UC0intLFzLaudFG-xAvUEO-A   Not Just Bikes   days=120
 https://www.youtube.com/feeds/videos.xml?channel_id=UCuVLG9pThvBABcYCm7pkNkA   Climate Town   days=60
 https://www.youtube.com/feeds/videos.xml?channel_id=UC6n8I1UDTKP1IWjQMg6_TwA   The B1M   days=21
 https://www.youtube.com/feeds/videos.xml?channel_id=UCUyvQV2JsICeLZP4c_h40kA   Thomas Flight   days=60
@@ -138,7 +137,7 @@ https://www.youtube.com/feeds/videos.xml?channel_id=UCyNtlmLB73-7gtlBz00XOQQ   F
 https://www.youtube.com/feeds/videos.xml?channel_id=UCJkMlOu7faDgqh4PfzbpLdg   Nerdwriter   days=60
 https://www.youtube.com/feeds/videos.xml?channel_id=UCF1fG3gT44nGTPU2sVLoFWg   Patrick H Willems   days=45
 https://www.youtube.com/feeds/videos.xml?channel_id=UCVo63lbKHjC04KqYhwSZ_Pg   Defunctland   days=45
-https://www.youtube.com/feeds/videos.xml?channel_id=UC2PA-AKmVpU6NKCGtZq_rKQ   Philosophy Tube   days=60
+https://www.youtube.com/feeds/videos.xml?channel_id=UC2PA-AKmVpU6NKCGtZq_rKQ   Philosophy Tube   days=120
 https://www.youtube.com/feeds/videos.xml?channel_id=UCl_dlV_7ofr4qeP1drJQ-qg   Tantacrul   days=60
 https://www.youtube.com/feeds/videos.xml?channel_id=UCnkp4xDOwqqJD7sSM3xdUiQ   Adam Neely   days=45
 https://www.youtube.com/feeds/videos.xml?channel_id=UCaN8DZdc8EHo5y1LsQWMiig   Big Joel   days=60
@@ -149,7 +148,5 @@ https://www.youtube.com/feeds/videos.xml?channel_id=UCy0tKL1T7wFoYcxCe0xjN6Q   T
 https://www.youtube.com/@PracticalEngineeringChannel   Practical Engineering   days=60
 
 # Added from the sources page
-https://www.theverge.com/ The Verge
-https://www.slowboring.com/ Slow Boring
-https://www.joshwcomeau.com Josh Comeau
-https://www.hyperdimensional.co/ Hyperdimensional
+https://www.joshwcomeau.com Josh Comeau   days=90
+https://www.hyperdimensional.co/ Hyperdimensional   days=14
