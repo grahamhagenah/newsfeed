@@ -66,6 +66,14 @@ https://pitchfork.com/feed/reviews/best/albums/rss   Pitchfork   days=30   title
 https://pitchfork.com/feed/reviews/best/tracks/rss   Pitchfork   days=30   titles=page   music=song   tag="BNT"
 # Track reviews come a few a week; most are Best New Track picks too, which show once, tagged.
 https://pitchfork.com/feed/feed-track-reviews/rss   Pitchfork   days=14   titles=page   music=song
+# Wider listening, new and old: The Quietus for the experimental, electronic and rock fringes; Bandcamp Daily
+# for every scene and genre, jazz and electronic among them; Aquarium Drunkard for reissues, deep cuts and the
+# lost; the Free Jazz Collective's reviews; and Ted Gioia's essays on music and how it's made and heard.
+https://thequietus.com/   The Quietus   days=7   limit=6
+https://daily.bandcamp.com/   Bandcamp Daily   days=7   limit=6
+https://aquariumdrunkard.com/   Aquarium Drunkard   days=7   limit=5
+https://www.freejazzblog.org/   Free Jazz Collective   days=7   limit=4
+https://www.honest-broker.com/   The Honest Broker   days=14
 
 # Podcasts (episodes open in Apple Podcasts). days= roughly matches how often each show posts.
 https://feeds.npr.org/510318/podcast.xml   Up First
