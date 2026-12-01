@@ -45,6 +45,17 @@ https://asteriskmag.com/   Asterisk   days=30
 # everything posted, a dozen or more a day.
 https://www.lesswrong.com/feed.xml?view=frontpage-rss&karmaThreshold=45   LessWrong   limit=6
 
+# Culture and craft: film, books, art, science and odd corners of the world, for the pleasure of them.
+# Atlas Obscura, Colossal and Literary Hub post several a day, so only their latest few.
+https://www.brightwalldarkroom.com/   Bright Wall/Dark Room   days=14
+https://www.theparisreview.org/blog/   The Paris Review   days=7   limit=5
+https://lithub.com/   Literary Hub   days=7   limit=4
+https://www.colossal.com/   Colossal   days=7   limit=4
+https://www.atlasobscura.com/   Atlas Obscura   days=7   limit=4
+https://www.quantamagazine.org/   Quanta   days=7
+https://nautil.us/   Nautilus   days=7   limit=4
+https://solar.lowtechmagazine.com/   Low-tech Magazine   days=60
+
 # Energy, EVs and cities
 https://insideevs.com/          InsideEVs
 https://www.canarymedia.com/    Canary Media
@@ -131,10 +142,11 @@ https://www.youtube.com/feeds/videos.xml?channel_id=UC2PA-AKmVpU6NKCGtZq_rKQ   P
 https://www.youtube.com/feeds/videos.xml?channel_id=UCl_dlV_7ofr4qeP1drJQ-qg   Tantacrul   days=60
 https://www.youtube.com/feeds/videos.xml?channel_id=UCnkp4xDOwqqJD7sSM3xdUiQ   Adam Neely   days=45
 https://www.youtube.com/feeds/videos.xml?channel_id=UCaN8DZdc8EHo5y1LsQWMiig   Big Joel   days=60
-# Games' documentaries and investigations, and how everyday machines work; each every month or few.
+# Games' documentaries and investigations, and how everyday machines and infrastructure work; each every month or few.
 https://www.youtube.com/feeds/videos.xml?channel_id=UC0fDG3byEcMtbOqPMymDNbw   Noclip   days=60
 https://www.youtube.com/feeds/videos.xml?channel_id=UCZB6V9fUov0Mx_us3MWWILg   People Make Games   days=90
 https://www.youtube.com/feeds/videos.xml?channel_id=UCy0tKL1T7wFoYcxCe0xjN6Q   Technology Connections   days=60
+https://www.youtube.com/@PracticalEngineeringChannel   Practical Engineering   days=60
 
 # Added from the sources page
 https://www.theverge.com/ The Verge
