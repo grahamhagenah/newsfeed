@@ -11,15 +11,18 @@
 
 # News
 # Its homepage turns away automated requests (403 since Sept 2026), so name the feed itself.
-https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml   NYTimes   limit=6
+https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml   NYTimes   limit=12
 # Free to read, unlike the BBC's, which is paywalled outside the UK.
-https://www.theguardian.com/us-news/rss   The Guardian   limit=8
+https://www.theguardian.com/us-news/rss   The Guardian   limit=12
+https://feeds.npr.org/1001/rss.xml   NPR News   limit=8
 https://www.propublica.org/     ProPublica
 https://restofworld.org/        Rest of World   days=7
 # Only the front page's biggest stories (300 points or more), rather than the latest of many.
 https://hnrss.org/frontpage?points=300   Hacker News
-https://feeds.arstechnica.com/arstechnica/index   Ars Technica   limit=6
-https://rss.wbur.org/news/rss   WBUR News   limit=6
+https://feeds.arstechnica.com/arstechnica/index   Ars Technica   limit=10
+https://rss.wbur.org/news/rss   WBUR News   limit=10
+# Boston's own, free (the Globe's paywalled). Its pages turn away automated requests, so name its feed.
+https://www.universalhub.com/rss.xml   Universal Hub   limit=8
 
 # The eclectic web
 https://kottke.org/
@@ -37,7 +40,7 @@ https://www.derekthompson.org/  Derek Thompson   days=14
 https://www.construction-physics.com/   Construction Physics   days=14
 https://www.noahpinion.blog/    Noahpinion   days=7
 https://worksinprogress.co/     Works in Progress   days=14
-https://marginalrevolution.com/   Marginal Revolution   limit=6
+https://marginalrevolution.com/   Marginal Revolution   limit=10
 https://ourworldindata.org/     Our World in Data   days=30
 https://aeon.co/feed.rss   Aeon   days=7
 https://asteriskmag.com/   Asterisk   days=30
@@ -46,18 +49,19 @@ https://asteriskmag.com/   Asterisk   days=30
 https://www.lesswrong.com/feed.xml?view=frontpage-rss&karmaThreshold=45   LessWrong   days=5   limit=12
 
 # Culture and craft: film, books, art, science and odd corners of the world, for the pleasure of them.
-# Atlas Obscura, Colossal and Literary Hub post several a day, so only their latest few.
+# Atlas Obscura, Colossal and Literary Hub post several a day, so only their latest half dozen. The Paris
+# Review's blog page turns away automated requests (403 since Dec 2026), so name its feed.
 https://www.brightwalldarkroom.com/   Bright Wall/Dark Room   days=14
-https://www.theparisreview.org/blog/   The Paris Review   days=7   limit=5
-https://lithub.com/   Literary Hub   days=7   limit=4
-https://www.colossal.com/   Colossal   days=7   limit=4
-https://www.atlasobscura.com/   Atlas Obscura   days=7   limit=4
+https://www.theparisreview.org/blog/feed/   The Paris Review   days=7   limit=6
+https://lithub.com/   Literary Hub   days=7   limit=6
+https://www.colossal.com/   Colossal   days=7   limit=6
+https://www.atlasobscura.com/   Atlas Obscura   days=7   limit=6
 https://www.quantamagazine.org/   Quanta   days=7
-https://nautil.us/   Nautilus   days=7   limit=4
+https://nautil.us/   Nautilus   days=7   limit=6
 https://solar.lowtechmagazine.com/   Low-tech Magazine   days=60
 
 # Energy, EVs and cities
-https://insideevs.com/          InsideEVs
+# Not InsideEVs: mostly quick, ad-like posts.
 https://www.canarymedia.com/    Canary Media
 https://heatmap.news/           Heatmap   limit=8
 https://usa.streetsblog.org/
@@ -79,11 +83,11 @@ https://pitchfork.com/feed/reviews/best/tracks/rss   Pitchfork   days=30   title
 https://pitchfork.com/feed/feed-track-reviews/rss   Pitchfork   days=14   titles=page   music=song
 # Wider listening, new and old: The Quietus for the experimental, electronic and rock fringes; Bandcamp Daily
 # for every scene and genre, jazz and electronic among them; Aquarium Drunkard for reissues, deep cuts and the
-# lost; the Free Jazz Collective's reviews; and Ted Gioia's essays on music and how it's made and heard.
-https://thequietus.com/   The Quietus   days=7   limit=6
-https://daily.bandcamp.com/   Bandcamp Daily   days=7   limit=6
-https://aquariumdrunkard.com/   Aquarium Drunkard   days=7   limit=5
-https://www.freejazzblog.org/   Free Jazz Collective   days=7   limit=4
+# lost (Bandcamp Daily named by its feed, which its page stopped pointing to in Dec 2026); the Free Jazz Collective's reviews; and Ted Gioia's essays on music and how it's made and heard.
+https://thequietus.com/   The Quietus   days=7   limit=8
+https://daily.bandcamp.com/feed   Bandcamp Daily   days=7   limit=8
+https://aquariumdrunkard.com/   Aquarium Drunkard   days=7   limit=8
+https://www.freejazzblog.org/   Free Jazz Collective   days=7   limit=6
 https://www.honest-broker.com/   The Honest Broker   days=14
 
 # Podcasts (episodes open in Apple Podcasts). days= roughly matches how often each show posts.
