@@ -152,6 +152,20 @@ class Reading(unittest.TestCase):
         self.assertEqual(page.count(" data-reddit"), len(feed["posts"]))
         self.assertIn('data-video="Y44jT-qoCEs" data-reddit', page, "and still plays here")
 
+    def test_news_sources_are_told_apart(self):
+        self.assertTrue(build.parse_site("https://www.nytimes.com/   NYTimes   limit=6   news")["news"])
+        parsed = build.parse_site("https://kottke.org/   Kottke")
+        self.assertEqual((parsed["news"], parsed["name"]), (False, "Kottke"))
+        news, blog = self.read("https://www.nytimes.com/"), self.read("https://kottke.org/")
+        news["news"] = True
+        posts = build.all_posts([news, blog])
+        self.assertTrue(all(post["news"] for post in posts if post["source"] == news["name"]))
+        self.assertFalse(any(post["news"] for post in posts if post["source"] == blog["name"]))
+        page = build.render_index([news, blog], posts, [], [], datetime.now(timezone.utc))
+        self.assertIn('<button data-show="news">', page, "a filter of their own")
+        self.assertEqual(page.count(" data-news"), len(news["posts"]), "and a mark, only on the news")
+        self.assertIn('"news": true', build.render_json(posts, datetime.now(timezone.utc)))
+
     def test_bare_ampersands(self):
         body = (b'<?xml version="1.0"?><rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel>'
                 b'<title>Rest of World</title><item><title>A story &amp; more</title><link>https://example.com/a</link>'

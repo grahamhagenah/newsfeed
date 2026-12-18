@@ -65,9 +65,10 @@ def parse_site(line):
     """A feeds.txt line: a URL, then an optional name and options like limit=5, days=14, only="Full
     Performance" (only posts whose titles have that in them), tag="BNM" (a label beside each of its posts'
     titles), titles=page (each post's title from its own page, for feeds whose titles leave things out) or
-    music=album / music=song (a link to each reviewed album or song on Apple Music)."""
+    music=album / music=song (a link to each reviewed album or song on Apple Music), or news (a news source,
+    whose posts get a mark and a filter of their own, apart from blogs' and essays')."""
     site = {"url": "", "name": "", "limit": POSTS_PER_FEED, "days": DAYS_TO_KEEP, "apple": "", "only": "",
-            "tag": "", "page_titles": False, "music": ""}
+            "tag": "", "page_titles": False, "music": "", "news": False}
     for quoted in ("only", "tag"):
         found = re.search(rf'\s{quoted}="([^"]*)"', line)
         if found:
@@ -87,6 +88,8 @@ def parse_site(line):
             site["page_titles"] = True
         elif word in ("music=album", "music=song"):
             site["music"] = word.split("=")[1]
+        elif word == "news":
+            site["news"] = True
         else:
             name.append(word)
     site["name"] = " ".join(name)
@@ -652,7 +655,7 @@ def all_posts(feeds):
             if same:
                 same["tag"] = same.get("tag") or post.get("tag", "")
                 continue
-            by_link[post["link"]] = dict(post, source=feed["name"])
+            by_link[post["link"]] = dict(post, source=feed["name"], news=bool(feed.get("news")))
             posts.append(by_link[post["link"]])
     # Newest first; posts without a date sink to the bottom.
     posts.sort(key=lambda post: post["date"] or datetime.min.replace(tzinfo=timezone.utc), reverse=True)
@@ -674,6 +677,7 @@ def render_json(posts, built_at):
                     "podcast": post["podcast"],
                     "video": post.get("video"),
                     "reddit": bool(post.get("reddit")),
+                    "news": bool(post.get("news")),
                     "tag": post.get("tag") or None,
                     "music": post.get("music"),
                 }
@@ -740,11 +744,13 @@ def render_rss(posts, built_at, path="feed.xml"):
 """
 
 
-# Each post's mark, before its source: lines of text for an article, a sound wave for a podcast episode, a
-# play button for a video, and a speech bubble for a post from a subreddit.
+# Each post's mark, before its source: lines of text for an article, a folded newspaper for a news story, a
+# sound wave for a podcast episode, a play button for a video, and a speech bubble for a post from a subreddit.
 # Drawn once in the page; rows point to the drawing. Unread, it takes its kind's color; read, it goes gray.
 ICON_DRAWINGS = {
     "article": '<path d="M2.5 4h11M2.5 8h11M2.5 12h6.5" stroke-width="1.75"/>',
+    "news": '<path d="M11.25 3.25h-8.5v9a1.5 1.5 0 0 0 1.5 1.5h8.75M11.25 3.25v9a1.5 1.5 0 0 0 1.5 1.5 1.5 1.5 0 0 0 '
+            '1.5-1.5V6.5h-3"/><path d="M5.25 6.75h3.5M5.25 10.25h3.5"/>',
     "podcast": '<path d="M2 6.5v3M5 4v8M8 1.75v12.5M11 4.5v7M14 6.5v3"/>',
     # Its point a little right of the middle, so the triangle looks centered rather than measures it.
     # Drawn smaller with a thick round stroke, which rounds its corners well beyond the other marks' strokes.
@@ -794,7 +800,8 @@ def render_index(feeds, posts, failed, stale, built_at):
         if post["podcast"] and post.get("duration"):
             when += f' <span class="length">{episode_length(post["duration"])}</span>'
         # A subreddit's post is Reddit's whatever it shares; a video it shares still plays here.
-        kind = "reddit" if post.get("reddit") else "podcast" if post["podcast"] else "video" if post.get("video") else "article"
+        kind = ("reddit" if post.get("reddit") else "podcast" if post["podcast"] else "video" if post.get("video")
+                else "news" if post.get("news") else "article")
         mark = icon(kind)
         marked = " data-podcast" if post["podcast"] else f' data-video="{post["video"]}"' if post.get("video") else ""
         # An episode plays here, in the bar at the foot of the page (LISTEN), from its audio file.
@@ -803,6 +810,7 @@ def render_index(feeds, posts, failed, stale, built_at):
             marked += f' data-art="{html.escape(post["art"], quote=True)}"' if post.get("art") else ""
             marked += f' data-duration="{post["duration"]}"' if post.get("duration") else ""
         marked += " data-reddit" if post.get("reddit") else ""
+        marked += " data-news" if kind == "news" else ""
         preview = shared.preview(post["title"], post["summary"])
         tag = render_tag(post.get("tag"))
         comments = ""
@@ -841,7 +849,9 @@ def render_index(feeds, posts, failed, stale, built_at):
     )
 
     # Only worth offering when there's something to choose between, and only the kinds there are.
-    kinds = [("podcasts", "podcast", "Podcasts", any(post["podcast"] for post in posts)),
+    news = any(post.get("news") and not post["podcast"] and not post.get("video") and not post.get("reddit") for post in posts)
+    kinds = [("news", "news", "News", news),
+             ("podcasts", "podcast", "Podcasts", any(post["podcast"] for post in posts)),
              ("videos", "video", "Videos", any(post.get("video") and not post.get("reddit") for post in posts)),
              ("reddit", "reddit", "Reddit", any(post.get("reddit") for post in posts))]
     show_filter = (
@@ -1346,7 +1356,7 @@ INDEX_JS = """
   };
 
   const kind = li => li.hasAttribute("data-reddit") ? "reddit" : li.hasAttribute("data-podcast") ? "podcasts"
-    : li.dataset.video ? "videos" : "articles";
+    : li.dataset.video ? "videos" : li.hasAttribute("data-news") ? "news" : "articles";
 
   function showPosts() {
     const words = plain(query()).split(/\\s+/).filter(Boolean);
@@ -1363,7 +1373,7 @@ INDEX_JS = """
     pager.hidden = page >= pages;
     empty.textContent = words.length ? `Nothing ${source ? "from " + source : "here"} matches “${query()}”.`
       : source ? `Nothing from ${source} right now.`
-      : { podcasts: "No podcast episodes right now.", videos: "No videos right now.", reddit: "No Reddit posts right now." }[show] || "No articles right now.";
+      : { news: "No news right now.", podcasts: "No podcast episodes right now.", videos: "No videos right now.", reddit: "No Reddit posts right now." }[show] || "No articles right now.";
     if (from) from.classList.toggle("chosen", Boolean(source));
     empty.hidden = shown.length > 0;
     if (filter) for (const b of filter.querySelectorAll("button[data-show]")) b.setAttribute("aria-pressed", b.dataset.show === show);
@@ -1513,6 +1523,7 @@ options after its name, when you add it or in feeds.txt:</p>
 <ul class="options">
 <li><code>limit=5</code> shows at most 5 posts, for sites that post constantly.</li>
 <li><code>days=14</code> keeps posts for 14 days, for blogs that post rarely.</li>
+<li><code>news</code> marks it as news, with its own mark and filter, apart from blogs and essays.</li>
 </ul>
 <p>For example, a name of <code>The New York Times limit=8</code>. To change a site that’s already here, edit
 <a href="{REPO_URL}/edit/main/news/feeds.txt">feeds.txt on GitHub</a>. If a site doesn’t show up, the
@@ -1653,7 +1664,7 @@ assert SEARCH != shared.SEARCH
 CSS = """
   /* Unread marks, and the filter's matching marks: green for articles, violet for podcast episodes, red for
      videos, amber for Reddit posts. */
-  :root { --article: #34d399; --podcast: #a78bfa; --video: #ef4444; --reddit: #fbbf24; }
+  :root { --article: #34d399; --news: #60a5fa; --podcast: #a78bfa; --video: #ef4444; --reddit: #fbbf24; }
   /* The name a size up, as Pushpin's is, a little tighter. */
   .sites { align-items: baseline; }
   header { align-items: center; }
@@ -1752,6 +1763,7 @@ CSS = """
      bar down off the top with it. */
   html { overflow-anchor: none; }
   .filter .icon { color: var(--article); }
+  .filter [data-show="news"] .icon { color: var(--news); }
   .filter [data-show="podcasts"] .icon { color: var(--podcast); }
   .filter [data-show="videos"] .icon { color: var(--video); }
   .filter [data-show="reddit"] .icon { color: var(--reddit); }
@@ -1781,6 +1793,7 @@ CSS = """
   /* Each post's icon: in its kind's color while the post is unread, gray once it's read. */
   .row > .icon { color: #555; }
   .unread > .icon { color: var(--article); }
+  .row[data-news].unread > .icon { color: var(--news); }
   .row[data-podcast].unread > .icon { color: var(--podcast); }
   .row[data-video].unread > .icon { color: var(--video); }
   .row[data-reddit].unread > .icon { color: var(--reddit); }
@@ -2089,6 +2102,8 @@ def main():
     fill_page_titles(sites, feeds, previous)
     link_to_apple_music(sites, feeds, previous, built_at)
     feeds, failed, stale, errors = gather(sites, feeds, previous, built_at)
+    for site, feed in zip(sites, feeds):
+        feed["news"] = site["news"]
     if len(failed) + len(stale) == len(sites) or not any(feed["posts"] for feed in feeds):
         sys.exit("No feeds loaded — not writing the page.")
 

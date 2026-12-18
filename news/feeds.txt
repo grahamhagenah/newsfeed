@@ -3,26 +3,28 @@
 # Options at the end of a line: limit=5 (at most 5 posts), days=14 (keep posts for 14 days), and
 # only="Full Performance" (only posts whose titles have that in them, in any case), tag="BNM" (a label beside
 # each of its posts' titles), titles=page (each post's title from its own page) and music=album or
-# music=song (a link to each reviewed album or song on Apple Music, or to Apple Music's search for it).
+# music=song (a link to each reviewed album or song on Apple Music, or to Apple Music's search for it), and
+# news (a news source: its posts get a newspaper mark, in blue, and a News filter, apart from blogs and essays).
 # Defaults are 15 posts from the last 3 days.
 # A podcast's episodes link to Apple Podcasts, the show found by searching its name and told apart by the
 # feed it carries. Where a show publishes under a feed address Apple doesn't list, apple=<show id> names
 # it outright (the id is the number after /id in its podcasts.apple.com address).
 
-# News
+# News: marked news, so they're told apart from the blogs and essays below. Hacker News isn't, its links
+# being as often to someone's blog.
 # Its homepage turns away automated requests (403 since Sept 2026), so name the feed itself.
-https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml   NYTimes   limit=12
+https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml   NYTimes   limit=12   news
 # Free to read, unlike the BBC's, which is paywalled outside the UK.
-https://www.theguardian.com/us-news/rss   The Guardian   limit=12
-https://feeds.npr.org/1001/rss.xml   NPR News   limit=8
-https://www.propublica.org/     ProPublica
-https://restofworld.org/        Rest of World   days=7
+https://www.theguardian.com/us-news/rss   The Guardian   limit=12   news
+https://feeds.npr.org/1001/rss.xml   NPR News   limit=8   news
+https://www.propublica.org/     ProPublica   news
+https://restofworld.org/        Rest of World   days=7   news
 # Only the front page's biggest stories (300 points or more), rather than the latest of many.
 https://hnrss.org/frontpage?points=300   Hacker News
-https://feeds.arstechnica.com/arstechnica/index   Ars Technica   limit=10
-https://rss.wbur.org/news/rss   WBUR News   limit=10
+https://feeds.arstechnica.com/arstechnica/index   Ars Technica   limit=10   news
+https://rss.wbur.org/news/rss   WBUR News   limit=10   news
 # Boston's own, free (the Globe's paywalled). Its pages turn away automated requests, so name its feed.
-https://www.universalhub.com/rss.xml   Universal Hub   limit=8
+https://www.universalhub.com/rss.xml   Universal Hub   limit=8   news
 
 # The eclectic web
 https://kottke.org/
