@@ -36,6 +36,8 @@ https://austinkleon.com/        Austin Kleon   days=7
 https://www.theguardian.com/news/series/the-long-read/rss   The Long Read   days=7
 # His full posts, not the many links and quotes in between.
 https://simonwillison.net/atom/entries/   Simon Willison   days=7
+# His link blog on AI and the web: short notes, a few a week.
+https://ai.chriscoyier.net/   Chris Coyier's AI Notes   days=7   limit=6
 
 # Economics and ideas
 https://www.derekthompson.org/  Derek Thompson   days=14
