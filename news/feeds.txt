@@ -26,6 +26,16 @@ https://rss.wbur.org/news/rss   WBUR News   limit=10   news
 # Boston's own, free (the Globe's paywalled). Its pages turn away automated requests, so name its feed.
 https://www.universalhub.com/rss.xml   Universal Hub   limit=8   news
 
+# AI, from the labs themselves: their announcements, research and engineering posts. Marked news.
+# Anthropic publishes no feed of its own, so these are copies of its pages made by the rss-feeds project on
+# GitHub (Olshansk/rss-feeds), refreshed every hour or so. Its research comes a few times a week, and its
+# engineering posts once or twice a month.
+https://openai.com/news/rss.xml   OpenAI   days=7   limit=6   news
+https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml   Anthropic   days=7   news
+https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_research.xml   Anthropic Research   days=7   limit=5   news
+https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_engineering.xml   Anthropic Engineering   days=45   news
+https://deepmind.google/blog/rss.xml   Google DeepMind   days=7   limit=5   news
+
 # The eclectic web
 https://kottke.org/
 https://waxy.org/               Waxy.org   days=7
